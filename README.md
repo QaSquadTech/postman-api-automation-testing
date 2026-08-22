@@ -132,6 +132,30 @@ Expected output: Latest version information
 - `csv-parse` - CSV parsing for data-driven tests
 - `xmlbuilder` - XML payload generation
 
+### Step 4: CI/CD Environment Installation
+
+For automated CI/CD pipelines, install Postman CLI with best practices:
+
+**GitHub Actions:**
+```bash
+npm install -g @postman/cli
+postman --version
+which postman
+```
+
+**Jenkins/GitLab CI:**
+```bash
+npm install -g @postman/cli
+postman --version
+```
+
+**Docker:**
+```dockerfile
+FROM node:18-alpine
+RUN npm install -g @postman/cli
+RUN postman --version
+```
+
 ---
 
 ## 🔧 Environment Configuration
@@ -348,9 +372,15 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '18'
+          cache: 'npm'
       
       - name: Install Postman CLI
-        run: npm install -g @postman/cli
+        run: |
+          npm install -g @postman/cli
+          postman --version
+      
+      - name: Verify Postman CLI Installation
+        run: which postman && postman --version
       
       - name: Run API Tests
         run: |
@@ -377,7 +407,14 @@ pipeline {
     stages {
         stage('Install Postman CLI') {
             steps {
-                sh 'npm install -g @postman/cli'
+                sh '''
+                    echo "Installing Postman CLI..."
+                    npm install -g @postman/cli
+                    
+                    echo "Verifying installation..."
+                    postman --version
+                    which postman
+                '''
             }
         }
         

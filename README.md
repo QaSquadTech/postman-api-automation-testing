@@ -257,6 +257,71 @@ postman collection run postman/collections/grocery-store-apis \
 
 ## 🔄 CI/CD Integration
 
+### Postman API Testing Pipeline Workflow
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     POSTMAN API TESTING PIPELINE                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+    👨‍💻 Developer                  🔄 CI/CD Pipeline                📊 Test Reports
+    ┌──────────┐                    ┌──────────────────────┐              ┌─────────┐
+    │ Git Push │───────────────────→│ GitHub Actions/      │              │ HTML    │
+    │ Commit   │                    │ Jenkins Pipeline     │              │ Report  │
+    └──────────┘                    └──────────────────────┘              └─────────┘
+                                            ↓
+                                    ┌──────────────────────┐
+                                    │ Checkout Code        │
+                                    │ Setup Node.js        │
+                                    │ npm install          │
+                                    └──────────────────────┘
+                                            ↓
+                                    ┌──────────────────────┐
+                                    │ Install Postman CLI  │
+                                    │ @postman/cli         │
+                                    └──────────────────────┘
+                                            ↓
+                        ┌───────────────────────────────────────┐
+                        │  POSTMAN CLI TEST EXECUTION           │
+                        ├───────────────────────────────────────┤
+                        │ ✓ Load Collections                    │
+                        │ ✓ Load Environments (SIT)             │
+                        │ ✓ Load Global Variables               │
+                        │ ✓ Run Test Scripts                    │
+                        │ ✓ Execute API Requests                │
+                        └───────────────────────────────────────┘
+                                            ↓
+                        ┌───────────────────────────────────────┐
+                        │  TEST EXECUTION DETAILS               │
+                        ├───────────────────────────────────────┤
+                        │ • GET Auth Token                      │
+                        │ • GET All Products                    │
+                        │ • POST Create Cart                    │
+                        │ • POST Add Items to Cart              │
+                        │ • GET Verify Cart Items               │
+                        │ • POST Create Order                   │
+                        └───────────────────────────────────────┘
+                                            ↓
+                        ┌───────────────────────────────────────┐
+                        │  GENERATE REPORTS                     │
+                        ├───────────────────────────────────────┤
+                        │ 📋 CLI Summary Output                 │
+                        │ 📊 JSON Report (Machine Readable)     │
+                        │ 🎨 HTML Report (Visual)               │
+                        └───────────────────────────────────────┘
+                                            ↓
+                                    ┌──────────────────────┐
+                                    │ Upload Artifacts     │
+                                    │ Publish Reports      │
+                                    └──────────────────────┘
+                                            ↓
+                    👤 User receives notification and can view:
+                    ├─ ✅ Test Results Summary
+                    ├─ 📊 Pass/Fail Metrics
+                    ├─ ⏱️ Performance Metrics
+                    └─ 🔍 Detailed Test Logs
+```
+
 ### GitHub Actions Example
 
 Create `.github/workflows/api-tests.yml`:

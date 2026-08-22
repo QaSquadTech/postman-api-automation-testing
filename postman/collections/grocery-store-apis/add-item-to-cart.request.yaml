@@ -1,0 +1,26 @@
+$kind: http-request
+name: add-item-to-cart
+url: "{{baseUrl}}/carts/:cartId/items/"
+method: POST
+pathVariables:
+  cartId: "{{cartId}}"
+body:
+  type: json
+  content: |-
+    {
+       "productId": {{productId}}
+    }
+scripts:
+  - type: afterResponse
+    code: |+
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+
+      const responseBody= pm.response.json();
+      pm.environment.set("itemId", responseBody.itemId);
+
+
+    language: text/javascript
+order: 4322208648458579

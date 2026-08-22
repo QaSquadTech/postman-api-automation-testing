@@ -1,0 +1,31 @@
+$kind: http-request
+name: get-auth-token
+url: "{{baseUrl}}/api-clients"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "clientName":"{{clientName}}",
+        "clientEmail":"{{clientEmail}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      
+
+      const randomName = "test-" + Math.random().toString(36).substring(2, 10);
+      const randomEmail = randomName + "@sampleemail.com";
+
+      pm.environment.set("clientEmail", randomEmail);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      const response = pm.response.json();
+      pm.environment.set("accessToken", response.accessToken);
+    language: text/javascript
+order: 4494978193038056

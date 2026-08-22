@@ -1,0 +1,6 @@
+name: sit
+values:
+  - key: baseUrl
+    value: 'https://simple-grocery-store-api.click'
+  - key: clientName
+    value: qasquad

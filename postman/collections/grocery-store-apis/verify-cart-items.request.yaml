@@ -1,0 +1,26 @@
+$kind: http-request
+name: verify-cart-items
+url: "{{baseUrl}}/carts/:cartId/items"
+method: GET
+pathVariables:
+  cartId: "{{cartId}}"
+scripts:
+  - type: afterResponse
+    code: |+
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response body is an array", function () {
+          const json = pm.response.json();
+          pm.expect(json).to.be.an("array");
+      });
+
+      pm.test("verify data in response body", function () {
+          var responseBody = pm.response.json();
+          pm.expect(responseBody[0].productId).to.eql(pm.environment.get("productId"));
+          pm.expect(responseBody[0].id).to.eql(pm.environment.get("itemId"));
+      });
+
+    language: text/javascript
+order: 4494224750729336

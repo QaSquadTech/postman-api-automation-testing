@@ -1,0 +1,29 @@
+$kind: http-request
+name: create-an-order
+url: https://simple-grocery-store-api.click/orders
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "cartId": "{{cartId}}",
+        "customerName": "{{clientName}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"
+scripts:
+  - type: afterResponse
+    code: |+
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response has orderId", function () {
+          const response = pm.response.json();
+          pm.expect(response).to.have.property("orderId");
+      });
+
+    language: text/javascript
+order: 4501210982865277
